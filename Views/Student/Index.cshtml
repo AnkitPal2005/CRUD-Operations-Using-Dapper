@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CrudWithDapper.Models.Student>
+<div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Student List</h2>
+        <a asp-action="Create" class="btn btn-add">+ Add Student</a>
+    </div>
+    <table>
+       <thead>
+           <tr>
+               <th>Name</th>
+               <th>Age</th>
+               <th>Marks</th>
+               <th>Action</th>
+           </tr>
+       </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Age</td>
+                <td>@s.Marks</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-edit">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    </table>
+   
+</div>
